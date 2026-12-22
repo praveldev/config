@@ -1,4 +1,4 @@
-![Pravel Config: typed settings from the environment and .env](assets/banner.png)
+![Pravel Config: typed settings from the environment and .env](https://raw.githubusercontent.com/praveldev/config/main/assets/banner.png)
 
 # Pravel Config
 
@@ -6,14 +6,14 @@
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange.svg)](Cargo.toml)
 
-> **Status: in development and not ready for production.** `pravel-config` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. It is not on crates.io, and its API may change before 1.0.
+> **Status: in development and not ready for production.** `pravel-config` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. Its API may change before 1.0.
 
 `pravel-config` is the counterpart of `@nestjs/config`. It reads `.env` files and the environment once, at the start, and gives you the settings as a typed struct. Every Rust block on this page is a doctest.
 
-The crate is not on crates.io yet:
+Add the crate:
 
 ```toml
-pravel-config = { git = "https://github.com/praveldev/config" }
+pravel-config = "0.1.0"
 ```
 
 ## Settings of the application

@@ -8,7 +8,7 @@ description: "Typed settings from .env files and environment variables for prave
 ## Install
 
 ```toml
-pravel-config = { git = "https://github.com/praveldev/config" }
+pravel-config = "0.1.0"
 ```
 
 Or `pravel add pravel-config`. Testing also needs `pravel-testing`.
