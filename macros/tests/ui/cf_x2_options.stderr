@@ -1,0 +1,47 @@
+error: `#[env]` takes a name, `default = ..` or `nested`: `#[env("PORT", default = 3000)]`
+ --> tests/ui/cf_x2_options.rs:7:11
+  |
+7 |     #[env(name = "PORT")]
+  |           ^^^^
+
+error: `#[env]` takes a name, `default = ..` or `nested`: `#[env("PORT", default = 3000)]`
+ --> tests/ui/cf_x2_options.rs:9:11
+  |
+9 |     #[env(default)]
+  |           ^^^^^^^
+
+error: `#[env]` takes a name, `default = ..` or `nested`: `#[env("PORT", default = 3000)]`
+  --> tests/ui/cf_x2_options.rs:11:5
+   |
+11 |     #[env]
+   |     ^^^^^^
+
+error: the name is given twice
+  --> tests/ui/cf_x2_options.rs:13:16
+   |
+13 |     #[env("A", "B")]
+   |                ^^^
+
+error: the name of a variable is not empty
+  --> tests/ui/cf_x2_options.rs:15:11
+   |
+15 |     #[env("")]
+   |           ^^
+
+error: `default` is given twice
+  --> tests/ui/cf_x2_options.rs:17:24
+   |
+17 |     #[env(default = 1, default = 2)]
+   |                        ^^^^^^^
+
+error: `#[env]` on a struct takes a prefix: `#[env(prefix = "SHOP_")]`
+  --> tests/ui/cf_x2_options.rs:22:7
+   |
+22 | #[env("SHOP_")]
+   |       ^^^^^^^
+
+error: `prefix` is given twice
+  --> tests/ui/cf_x2_options.rs:28:22
+   |
+28 | #[env(prefix = "A_", prefix = "B_")]
+   |                      ^^^^^^

@@ -1,0 +1,17 @@
+error: a group has no variable of its own. Remove the name and the default
+  --> tests/ui/cf_x3_nested.rs:12:23
+   |
+12 |     #[env("DATABASE", nested)]
+   |                       ^^^^^^
+
+error: a group has no variable of its own. Remove the name and the default
+  --> tests/ui/cf_x3_nested.rs:14:11
+   |
+14 |     #[env(nested, default = 1)]
+   |           ^^^^^^
+
+error: `nested` is given twice
+  --> tests/ui/cf_x3_nested.rs:16:19
+   |
+16 |     #[env(nested, nested)]
+   |                   ^^^^^^

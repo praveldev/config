@@ -1,0 +1,17 @@
+error: `FromEnv` reads a struct with named fields and without generics
+ --> tests/ui/cf_x1_shape.rs:6:6
+  |
+6 | enum Mode {
+  |      ^^^^
+
+error: `FromEnv` reads a struct with named fields and without generics
+  --> tests/ui/cf_x1_shape.rs:11:8
+   |
+11 | struct Port(u16);
+   |        ^^^^
+
+error: `FromEnv` reads a struct with named fields and without generics
+  --> tests/ui/cf_x1_shape.rs:14:16
+   |
+14 | struct Generic<T> {
+   |                ^

@@ -1,0 +1,5 @@
+error: `PORT` is read twice. Give one of them another name
+ --> tests/ui/cf_x4_twice.rs:8:11
+  |
+8 |     #[env("PORT")]
+  |           ^^^^^^

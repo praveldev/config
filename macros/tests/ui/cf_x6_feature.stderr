@@ -1,0 +1,106 @@
+error[E0277]: `Config` cannot be read from the settings
+  --> tests/ui/cf_x6_feature.rs:14:10
+   |
+14 | #[module(imports = [ConfigFeature<Config>, ConfigFeature<Other>])]
+   |          ^^^^^^^ not a struct that is read from the environment
+   |
+help: the trait `FromEnv` is not implemented for `Config`
+  --> tests/ui/cf_x6_feature.rs:9:1
+   |
+ 9 | struct Config;
+   | ^^^^^^^^^^^^^
+   = note: put `#[derive(FromEnv)]` on it
+help: the trait `FromEnv` is implemented for `Other`
+  --> tests/ui/cf_x6_feature.rs:11:10
+   |
+11 | #[derive(FromEnv)]
+   |          ^^^^^^^
+   = note: required for `ConfigFeature<Config>` to implement `pravel::Module`
+   = note: required for `(Arc<ConfigFeature<Config>>, Arc<ConfigFeature<Other>>)` to implement `ModuleImports`
+note: required by a bound in `pravel::Module::Imports`
+  --> $PRAVEL/crates/core/src/module.rs:21:19
+   |
+19 | pub trait Module: Send + Sync + Sized + 'static {
+20 |     /// Tuple of `Arc<OtherModule>`, or `()` (`imports`).
+21 |     type Imports: ModuleImports;
+   |                   ^^^^^^^^^^^^^ required by this bound in `Module::Imports`
+   = note: this error originates in the attribute macro `module` which comes from the expansion of the derive macro `FromEnv` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `Config` cannot be read from the settings
+  --> tests/ui/cf_x6_feature.rs:15:8
+   |
+14 | #[module(imports = [ConfigFeature<Config>, ConfigFeature<Other>])]
+   | ------------------------------------------------------------------ in this attribute macro expansion
+15 | struct AppModule;
+   |        ^^^^^^^^^ not a struct that is read from the environment
+   |
+help: the trait `FromEnv` is not implemented for `Config`
+  --> tests/ui/cf_x6_feature.rs:9:1
+   |
+ 9 | struct Config;
+   | ^^^^^^^^^^^^^
+   = note: put `#[derive(FromEnv)]` on it
+help: the trait `FromEnv` is implemented for `Other`
+  --> tests/ui/cf_x6_feature.rs:11:10
+   |
+11 | #[derive(FromEnv)]
+   |          ^^^^^^^
+note: required by a bound in `ConfigFeature`
+  --> $WORKSPACE/src/module.rs
+   |
+   | pub struct ConfigFeature<
+   |     T: FromEnv,
+   |        ^^^^^^^ required by this bound in `ConfigFeature`
+   = note: this error originates in the attribute macro `module` which comes from the expansion of the derive macro `FromEnv` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `Config` cannot be read from the settings
+  --> tests/ui/cf_x6_feature.rs:14:21
+   |
+14 | #[module(imports = [ConfigFeature<Config>, ConfigFeature<Other>])]
+   |                     ^^^^^^^^^^^^^^^^^^^^^ not a struct that is read from the environment
+   |
+help: the trait `FromEnv` is not implemented for `Config`
+  --> tests/ui/cf_x6_feature.rs:9:1
+   |
+ 9 | struct Config;
+   | ^^^^^^^^^^^^^
+   = note: put `#[derive(FromEnv)]` on it
+help: the trait `FromEnv` is implemented for `Other`
+  --> tests/ui/cf_x6_feature.rs:11:10
+   |
+11 | #[derive(FromEnv)]
+   |          ^^^^^^^
+note: required by a bound in `ConfigFeature`
+  --> $WORKSPACE/src/module.rs
+   |
+   | pub struct ConfigFeature<
+   |     T: FromEnv,
+   |        ^^^^^^^ required by this bound in `ConfigFeature`
+   = note: this error originates in the derive macro `FromEnv` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: `Config` cannot be read from the settings
+  --> tests/ui/cf_x6_feature.rs:15:8
+   |
+14 | #[module(imports = [ConfigFeature<Config>, ConfigFeature<Other>])]
+   | ------------------------------------------------------------------ in this attribute macro expansion
+15 | struct AppModule;
+   |        ^^^^^^^^^ not a struct that is read from the environment
+   |
+help: the trait `FromEnv` is not implemented for `Config`
+  --> tests/ui/cf_x6_feature.rs:9:1
+   |
+ 9 | struct Config;
+   | ^^^^^^^^^^^^^
+   = note: put `#[derive(FromEnv)]` on it
+help: the trait `FromEnv` is implemented for `Other`
+  --> tests/ui/cf_x6_feature.rs:11:10
+   |
+11 | #[derive(FromEnv)]
+   |          ^^^^^^^
+note: required by a bound in `ConfigFeature`
+  --> $WORKSPACE/src/module.rs
+   |
+   | pub struct ConfigFeature<
+   |     T: FromEnv,
+   |        ^^^^^^^ required by this bound in `ConfigFeature`
+   = note: this error originates in the attribute macro `module` which comes from the expansion of the derive macro `FromEnv` (in Nightly builds, run with -Z macro-backtrace for more info)

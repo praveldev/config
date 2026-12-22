@@ -1,0 +1,29 @@
+[package]
+name = "pravel-config-macros"
+description = "The `FromEnv` derive of pravel-config: a syntax shell over its reader"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../README.md"
+keywords = ["config", "dotenv", "env", "settings", "nestjs"]
+categories = ["config", "web-programming"]
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2.workspace = true
+quote.workspace = true
+syn.workspace = true
+
+# `pravel-config` depends on this crate. Without a version, `cargo publish` leaves the dependency out.
+[dev-dependencies]
+pravel.workspace = true
+pravel-config = { path = ".." }
+serde = { workspace = true, features = ["derive"] }
+trybuild.workspace = true

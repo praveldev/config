@@ -1,0 +1,71 @@
+[workspace]
+resolver = "3"
+members = ["macros"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/praveldev/config"
+
+[workspace.dependencies]
+pravel = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+pravel-testing = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+pravel-config-macros = { path = "macros", version = "=0.1.0" }
+pravel-validation = { git = "https://github.com/praveldev/validation", version = "=0.1.0" }
+# The reader of `.env` files of `pravel-config`: it does not expand `$`, which would change passwords.
+dotenv-ng = "1"
+proc-macro2 = "1"
+quote = "1"
+serde = "1"
+syn = { version = "2", features = ["full"] }
+tokio = "1.55"
+tracing = "0.1.45"
+trybuild = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+indexing_slicing = "deny"
+
+[package]
+name = "pravel-config"
+description = "Configuration for pravel, the counterpart of @nestjs/config"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["config", "dotenv", "env", "settings", "nestjs"]
+categories = ["config", "web-programming"]
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# `impl AsText for Secret<T>`, so that `#[min_length(32)]` works on a secret. Off by default.
+validation = ["dep:pravel-validation"]
+
+[dependencies]
+pravel.workspace = true
+pravel-validation = { workspace = true, optional = true }
+# The reader of `.env` files; its core has no dependencies.
+dotenv-ng.workspace = true
+pravel-config-macros.workspace = true
+serde.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde = { workspace = true, features = ["derive"] }
+tokio = { workspace = true, features = ["macros", "rt"] }
+pravel-testing.workspace = true
